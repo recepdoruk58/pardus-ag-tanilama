@@ -14,6 +14,9 @@ fi
 # shellcheck source=lib/utils.sh
 source "$BETIK_DIZINI/lib/utils.sh"
 
+# shellcheck source=lib/core.sh
+source "$BETIK_DIZINI/lib/core.sh"
+
 yardim_goster() {
     cat <<HELP
 Pardus Ağ Tanılama Aracı
@@ -32,6 +35,8 @@ HELP
 
 case "${1:-}" in
     --cli|--tui|--gui|--rapor|--cron-ekle|--cron-kaldir)
+        bagimlilik_kontrol zorunlu ip ping host dig nc ss || exit 1
+        bagimlilik_kontrol istege_bagli whiptail yad
         echo "Bilgi: '$1' kipi seçildi. İlgili modül henüz geliştirme aşamasında."
         ;;
     --yardim|-h|"")
