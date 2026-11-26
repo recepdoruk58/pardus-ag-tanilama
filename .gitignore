@@ -1,0 +1,4 @@
+logs/*.log
+reports/*.txt
+*.swp
+*~
