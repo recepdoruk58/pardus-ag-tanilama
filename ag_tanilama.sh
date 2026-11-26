@@ -11,6 +11,9 @@ else
     exit 1
 fi
 
+# shellcheck source=lib/utils.sh
+source "$BETIK_DIZINI/lib/utils.sh"
+
 yardim_goster() {
     cat <<HELP
 Pardus Ağ Tanılama Aracı
