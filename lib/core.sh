@@ -65,3 +65,27 @@ ping_topla() {
         fi
     done
 }
+
+# Veri katmanı: her hedef için "dns|host|durum|detay" kaydı üretir
+dns_topla() {
+    bagimlilik_kontrol zorunlu dig || return 1
+    local hedef host cikti ip sure
+    for hedef in "${HEDEFLER[@]}"; do
+        host=$(hedef_host "$hedef")
+        # Hedef zaten bir IP adresiyse çözümleme yapılmaz
+        if [[ "$host" =~ ^[0-9.]+$ ]]; then
+            echo "dns|$host|ATLANDI|IP adresi, çözümleme gerekmez"
+            continue
+        fi
+        cikti=$(LC_ALL=C dig +time="$ZAMAN_ASIMI_SN" +tries=1 "$host" A 2>> "$LOG_DOSYASI")
+        ip=$(echo "$cikti" | awk '$4 == "A" {print $5; exit}')
+        sure=$(echo "$cikti" | awk '/Query time/ {print $4}')
+        if [[ -n "$ip" ]]; then
+            echo "dns|$host|BASARILI|ip=$ip sure=${sure}ms"
+            log "BILGI" "dns $host çözüldü: $ip"
+        else
+            echo "dns|$host|BASARISIZ|isim çözülemedi"
+            log "UYARI" "dns $host çözülemedi"
+        fi
+    done
+}

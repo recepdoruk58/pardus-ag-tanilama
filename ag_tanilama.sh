@@ -24,6 +24,7 @@ Kullanım: $0 [SEÇENEK]
 
 Seçenekler:
   --ip-bilgisi    IP, ağ geçidi ve DNS bilgisini gösterir
+  --dns           Hedeflerin isim çözümlemesini (dig) kontrol eder
   --ping          Hedeflerin erişilebilirliğini (ping) kontrol eder
   --cli           Komut satırı kipinde tam ağ tanılama çalıştırır
   --tui           Whiptail terminal arayüzünü başlatır
@@ -44,6 +45,9 @@ case "${1:-}" in
     --ip-bilgisi)
         ip_bilgisi
         ;;	
+    --dns)
+        dns_topla | tablo_yazdir
+        ;;
     --ping)
         ping_topla | tablo_yazdir
         ;;
