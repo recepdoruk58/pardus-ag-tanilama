@@ -23,6 +23,7 @@ Pardus Ağ Tanılama Aracı
 Kullanım: $0 [SEÇENEK]
 
 Seçenekler:
+  --ip-bilgisi    IP, ağ geçidi ve DNS bilgisini gösterir
   --cli           Komut satırı kipinde tam ağ tanılama çalıştırır
   --tui           Whiptail terminal arayüzünü başlatır
   --gui           YAD grafik arayüzünü başlatır
@@ -39,6 +40,9 @@ case "${1:-}" in
         bagimlilik_kontrol istege_bagli whiptail yad
         echo "Bilgi: '$1' kipi seçildi. İlgili modül henüz geliştirme aşamasında."
         ;;
+    --ip-bilgisi)
+        ip_bilgisi
+        ;;	
     --yardim|-h|"")
         yardim_goster
         ;;
