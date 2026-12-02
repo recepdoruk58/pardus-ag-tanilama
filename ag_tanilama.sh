@@ -24,13 +24,14 @@ Kullanım: $0 [SEÇENEK]
 
 Seçenekler:
   --ip-bilgisi    IP, ağ geçidi ve DNS bilgisini gösterir
+  --ping          Hedeflerin erişilebilirliğini (ping) kontrol eder
   --cli           Komut satırı kipinde tam ağ tanılama çalıştırır
   --tui           Whiptail terminal arayüzünü başlatır
   --gui           YAD grafik arayüzünü başlatır
   --rapor         Arayüz açmadan tarama yapar ve özet rapor üretir
   --cron-ekle     Otomatik rapor görevini crontab'a ekler
   --cron-kaldir   Otomatik rapor görevini crontab'tan kaldırır
-  --yardim        Bu yardım bilgisini gösterir
+  --yardim        Yardım bilgisini gösterir
 HELP
 }
 
@@ -43,6 +44,9 @@ case "${1:-}" in
     --ip-bilgisi)
         ip_bilgisi
         ;;	
+    --ping)
+        ping_topla | tablo_yazdir
+        ;;
     --yardim|-h|"")
         yardim_goster
         ;;

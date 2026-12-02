@@ -46,3 +46,22 @@ ip_bilgisi() {
         printf '%-16s %s\n' "$anahtar" "$deger"
     done
 }
+
+# Veri katmanı: her hedef için "ping|host|durum|detay" kaydı üretir
+ping_topla() {
+    bagimlilik_kontrol zorunlu ping || return 1
+    local hedef host cikti kayip ort
+    for hedef in "${HEDEFLER[@]}"; do
+        host=$(hedef_host "$hedef")
+        # LC_ALL=C: Türkçe ortamda çıktı metni çevrilmesin, ayrıştırma bozulmasın
+        if cikti=$(LC_ALL=C ping -c "$PING_PAKET_SAYISI" -W "$ZAMAN_ASIMI_SN" "$host" 2>> "$LOG_DOSYASI"); then
+            kayip=$(echo "$cikti" | grep -oE '[0-9.]+% packet loss' | cut -d' ' -f1)
+            ort=$(echo "$cikti" | awk -F'/' '/^rtt/ {print $5}')
+            echo "ping|$host|BASARILI|kayip=$kayip ort=${ort}ms"
+            log "BILGI" "ping $host başarılı"
+        else
+            echo "ping|$host|BASARISIZ|ulaşılamadı"
+            log "UYARI" "ping $host başarısız"
+        fi
+    done
+}
