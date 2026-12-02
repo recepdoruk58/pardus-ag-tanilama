@@ -12,3 +12,14 @@ hata() {
     echo "HATA: $1" >&2
     log "HATA" "$1"
 }
+
+# "host:port" biçimindeki hedeften host ve port kısmını ayırır
+hedef_host() { echo "${1%%:*}"; }
+hedef_port() { echo "${1##*:}"; }
+
+# Stdin'den gelen "tür|hedef|durum|detay" kayıtlarını hizalı tablo olarak yazdırır
+tablo_yazdir() {
+    while IFS='|' read -r tur hedef durum detay; do
+        printf '%-8s %-24s %-11s %s\n' "$tur" "$hedef" "$durum" "$detay"
+    done
+}
