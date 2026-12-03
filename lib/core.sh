@@ -89,3 +89,23 @@ dns_topla() {
         fi
     done
 }
+
+# Veri katmanı: her hedef için "port|host:port|durum|detay" kaydı üretir
+port_topla() {
+    bagimlilik_kontrol zorunlu nc || return 1
+    local hedef host port cikti
+    for hedef in "${HEDEFLER[@]}"; do
+        host=$(hedef_host "$hedef")
+        port=$(hedef_port "$hedef")
+        if cikti=$(LC_ALL=C nc -zv -w "$ZAMAN_ASIMI_SN" "$host" "$port" 2>&1); then
+            echo "port|$hedef|ACIK|bağlantı kuruldu"
+            log "BILGI" "port $hedef açık"
+        elif echo "$cikti" | grep -qi 'refused'; then
+            echo "port|$hedef|KAPALI|bağlantı reddedildi"
+            log "UYARI" "port $hedef kapalı"
+        else
+            echo "port|$hedef|ZAMAN ASIMI|yanıt yok (güvenlik duvarı olabilir)"
+            log "UYARI" "port $hedef zaman aşımı: $cikti"
+        fi
+    done
+}
