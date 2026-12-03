@@ -23,3 +23,9 @@ tablo_yazdir() {
         printf '%-8s %-24s %-11s %s\n' "$tur" "$hedef" "$durum" "$detay"
     done
 }
+
+# Uyarıyı ekrana ve log'a yazar
+uyari() {
+    echo "UYARI: $1" >&2
+    log "UYARI" "$1"
+}
