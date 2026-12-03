@@ -109,3 +109,14 @@ port_topla() {
         fi
     done
 }
+
+# Veri katmanı: dinlenen her port için "dinle|tür/adres:port|DINLIYOR|program" kaydı üretir
+dinleyen_topla() {
+    bagimlilik_kontrol zorunlu ss || return 1
+    (( EUID != 0 )) && uyari "Program adları için root gerekir (sudo ile çalıştırın)"
+    ss -H -tulpn 2>> "$LOG_DOSYASI" | awk -v OFS='|' '{
+        prog = "bilinmiyor"
+        if (match($0, /\(\("[^"]+"/)) prog = substr($0, RSTART + 3, RLENGTH - 4)
+        print "dinle", $1 "/" $5, "DINLIYOR", prog
+    }'
+}

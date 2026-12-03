@@ -24,6 +24,7 @@ Kullanım: $0 [SEÇENEK]
 
 Seçenekler:
   --port          Hedef portların açık olup olmadığını (nc) kontrol eder
+  --dinleyen      Dinlenen portları ve kullanan programları listeler (tam bilgi için sudo)
   --ip-bilgisi    IP, ağ geçidi ve DNS bilgisini gösterir
   --dns           Hedeflerin isim çözümlemesini (dig) kontrol eder
   --ping          Hedeflerin erişilebilirliğini (ping) kontrol eder
@@ -48,6 +49,9 @@ case "${1:-}" in
         ;;	
     --dns)
         dns_topla | tablo_yazdir
+        ;;
+    --dinleyen)
+        dinleyen_topla | tablo_yazdir
         ;;
     --port)
         port_topla | tablo_yazdir
