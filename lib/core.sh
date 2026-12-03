@@ -120,3 +120,18 @@ dinleyen_topla() {
         print "dinle", $1 "/" $5, "DINLIYOR", prog
     }'
 }
+
+# Tüm kontrolleri çalıştırıp kayıtları tek akışta verir
+tum_kayitlar_topla() {
+    ping_topla
+    dns_topla
+    port_topla
+}
+
+# Stdin'deki kayıtlardan tek satırlık özet üretir (ATLANDI sayılmaz)
+ozet_uret() {
+    awk -F'|' '
+        $3 == "BASARILI" || $3 == "ACIK" {ok++}
+        $3 == "BASARISIZ" || $3 == "KAPALI" || $3 == "ZAMAN ASIMI" {fail++}
+        END {printf "Toplam kontrol: %d | Başarılı: %d | Başarısız: %d\n", ok+fail, ok, fail}'
+}
