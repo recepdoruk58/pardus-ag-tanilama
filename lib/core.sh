@@ -135,3 +135,23 @@ ozet_uret() {
         $3 == "BASARISIZ" || $3 == "KAPALI" || $3 == "ZAMAN ASIMI" {fail++}
         END {printf "Toplam kontrol: %d | Başarılı: %d | Başarısız: %d\n", ok+fail, ok, fail}'
 }
+
+# Raporu RAPOR_DIZINI altına tarihli dosya olarak yazar ve ekrana basar
+rapor_uret() {
+    mkdir -p "$RAPOR_DIZINI" 2>> "$LOG_DOSYASI" || { hata "Rapor dizini oluşturulamadı: $RAPOR_DIZINI"; return 1; }
+    local dosya kayitlar
+    dosya="$RAPOR_DIZINI/rapor_$(date +%Y%m%d_%H%M%S).txt"
+    kayitlar=$(tum_kayitlar_topla)
+
+    {
+        echo "Pardus Ağ Tanılama Raporu - $(date '+%F %T')"
+        echo "Makine: $(hostname)"
+        echo "----------------------------------------"
+        echo "$kayitlar" | tablo_yazdir
+        echo "----------------------------------------"
+        echo "$kayitlar" | ozet_uret
+    } > "$dosya" 2>> "$LOG_DOSYASI" || { hata "Rapor yazılamadı: $dosya"; return 1; }
+
+    log "BILGI" "Rapor oluşturuldu: $dosya"
+    cat "$dosya"
+}

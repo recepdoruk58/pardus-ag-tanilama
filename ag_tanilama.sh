@@ -39,14 +39,22 @@ HELP
 }
 
 case "${1:-}" in
-    --cli|--tui|--gui|--rapor|--cron-ekle|--cron-kaldir)
+    --tui|--gui|--cron-ekle|--cron-kaldir)
         bagimlilik_kontrol zorunlu ip ping host dig nc ss || exit 1
         bagimlilik_kontrol istege_bagli whiptail yad
         echo "Bilgi: '$1' kipi seçildi. İlgili modül henüz geliştirme aşamasında."
         ;;
+    --rapor)
+        rapor_uret
+        ;;
+    --cli)
+        ip_bilgisi
+        echo
+        tum_kayitlar_topla | tablo_yazdir
+        ;;
     --ip-bilgisi)
         ip_bilgisi
-        ;;	
+        ;;
     --dns)
         dns_topla | tablo_yazdir
         ;;
