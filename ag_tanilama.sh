@@ -17,6 +17,9 @@ source "$BETIK_DIZINI/lib/utils.sh"
 # shellcheck source=lib/core.sh
 source "$BETIK_DIZINI/lib/core.sh"
 
+# shellcheck source=lib/cron.sh
+source "$BETIK_DIZINI/lib/cron.sh"
+
 yardim_goster() {
     cat <<HELP
 Pardus Ağ Tanılama Aracı
@@ -39,10 +42,16 @@ HELP
 }
 
 case "${1:-}" in
-    --tui|--gui|--cron-ekle|--cron-kaldir)
+    --tui|--gui)
         bagimlilik_kontrol zorunlu ip ping host dig nc ss || exit 1
         bagimlilik_kontrol istege_bagli whiptail yad
         echo "Bilgi: '$1' kipi seçildi. İlgili modül henüz geliştirme aşamasında."
+        ;;
+    --cron-ekle)
+        cron_ekle
+        ;;
+    --cron-kaldir)
+        cron_kaldir
         ;;
     --rapor)
         rapor_uret
