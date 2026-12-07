@@ -20,6 +20,9 @@ source "$BETIK_DIZINI/lib/core.sh"
 # shellcheck source=lib/cron.sh
 source "$BETIK_DIZINI/lib/cron.sh"
 
+# shellcheck source=lib/tui.sh
+source "$BETIK_DIZINI/lib/tui.sh"
+
 yardim_goster() {
     cat <<HELP
 Pardus Ağ Tanılama Aracı
