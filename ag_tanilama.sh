@@ -42,7 +42,10 @@ HELP
 }
 
 case "${1:-}" in
-    --tui|--gui)
+    --tui)
+        tui_baslat
+        ;;
+    --gui)
         bagimlilik_kontrol zorunlu ip ping host dig nc ss || exit 1
         bagimlilik_kontrol istege_bagli whiptail yad
         echo "Bilgi: '$1' kipi seçildi. İlgili modül henüz geliştirme aşamasında."
@@ -57,24 +60,22 @@ case "${1:-}" in
         rapor_uret
         ;;
     --cli)
-        ip_bilgisi
-        echo
-        tum_kayitlar_topla | tablo_yazdir
+        tam_tanilama
         ;;
     --ip-bilgisi)
         ip_bilgisi
         ;;
     --dns)
-        dns_topla | tablo_yazdir
+        dns_tablo
         ;;
     --dinleyen)
-        dinleyen_topla | tablo_yazdir
+        dinleyen_tablo
         ;;
     --port)
-        port_topla | tablo_yazdir
+        port_tablo
         ;;
     --ping)
-        ping_topla | tablo_yazdir
+        ping_tablo
         ;;
     --yardim|-h|"")
         yardim_goster

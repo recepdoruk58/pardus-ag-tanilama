@@ -155,3 +155,16 @@ rapor_uret() {
     log "BILGI" "Rapor oluşturuldu: $dosya"
     cat "$dosya"
 }
+
+# Sunum katmanı: kayıtları tablo olarak yazdıran sarmalayıcılar (CLI, TUI ve GUI ortak kullanır)
+ping_tablo()     { ping_topla | tablo_yazdir; }
+dns_tablo()      { dns_topla | tablo_yazdir; }
+port_tablo()     { port_topla | tablo_yazdir; }
+dinleyen_tablo() { dinleyen_topla | tablo_yazdir; }
+
+# IP bilgisi ve tüm kontrol tabloları (CLI kipinin çıktısı)
+tam_tanilama() {
+    ip_bilgisi
+    echo
+    tum_kayitlar_topla | tablo_yazdir
+}
