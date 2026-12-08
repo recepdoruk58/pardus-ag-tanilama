@@ -29,3 +29,11 @@ uyari() {
     echo "UYARI: $1" >&2
     log "UYARI" "$1"
 }
+
+# Verilen komutu çalıştırır, çıktısını (hatalar dahil) geçici dosyaya yazar, dosya yolunu verir
+fonksiyon_ciktisi() {
+    local gecici
+    gecici=$(mktemp) || { hata "Geçici dosya oluşturulamadı"; return 1; }
+    "$@" > "$gecici" 2>&1
+    echo "$gecici"
+}

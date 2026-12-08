@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # whiptail terminal arayüzü: işlemler core.sh ve cron.sh fonksiyonlarını çağırır
 
-# Verilen fonksiyonun çıktısını (hata mesajları dahil) kaydırılabilir kutuda gösterir
+# Verilen fonksiyonun çıktısını kaydırılabilir kutuda gösterir
 tui_goster() {
     local gecici
-    gecici=$(mktemp) || { hata "Geçici dosya oluşturulamadı"; return 1; }
     whiptail --title "Pardus Ağ Tanılama" --infobox "Çalışıyor, lütfen bekleyin..." 6 40
-    "$@" > "$gecici" 2>&1
+    gecici=$(fonksiyon_ciktisi "$@") || return 1
     whiptail --title "Pardus Ağ Tanılama" --scrolltext --textbox "$gecici" 24 90
     rm -f "$gecici"
 }
